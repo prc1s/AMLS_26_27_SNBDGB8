@@ -28,3 +28,4 @@ httpx
 pydantic
 torch
 medmnist
+torchinfo
