@@ -4,9 +4,12 @@ from Code.logger import setup_logging
 import logging
 
 class DataPreperation:
-    def __init__(self, x, y):
+    def __init__(self, dataset):
         setup_logging("data_preperation")
         self.logger = logging.getLogger(__name__)
+
+        x = dataset.imgs
+        y = dataset.labels[:,0]
 
         x = torch.tensor(x, dtype=torch.float32) / 255.0
         x = x.unsqueeze(1) # add channel dimension
@@ -15,7 +18,7 @@ class DataPreperation:
         model_mean = torch.tensor([0.485, 0.456, 0.406]).view(1, 3, 1, 1)
         model_std = torch.tensor([0.229, 0.224, 0.225]).view(1, 3, 1, 1)
         x = (x - model_mean) / model_std
-        y = torch.tensor(y, dtype=torch.long).view(-1)
+        y = torch.tensor(y, dtype=torch.long)
 
         self.x = x
         self.y = y
