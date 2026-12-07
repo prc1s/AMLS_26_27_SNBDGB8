@@ -3,8 +3,7 @@ from sklearn.model_selection import StratifiedKFold
 from Code.logger import setup_logging
 import logging
 
-setup_logging()
-class dataPreperation:
+class DataPreperation:
     def __init__(self, x, y):
         setup_logging("data_preperation")
         self.logger = logging.getLogger(__name__)
