@@ -3,16 +3,28 @@ import json, os
 import torch
 import torchvision.models as models
 from sklearn.metrics import precision_score, recall_score, accuracy_score, f1_score, confusion_matrix
-from Code.A.config import DATA_DIR, MODEL_NAME, WEIGHTS, MODEL_OUT_DIR, EARLY_STOPPING_ANALYSIS_OUT_DIR
+from Code.A.config import DATA_DIR, MODEL_NAME, WEIGHTS, MODEL_OUT_DIR, EARLY_STOPPING_ANALYSIS_OUT_DIR, REDUCED_TRAINING_DATA_ANALYSIS_SEED
 from Code.data_ingestion import DataIngestion
 from Code.A.data_prep import DataPreperation
 from Code.utils import get_device
+from sklearn.model_selection import train_test_split
+import numpy as np
 
 class ModelTrainer:
-    def __init__(self, train_dataset, validation_dataset):
+    def __init__(self, train_dataset, validation_dataset, train_size=1):
         # init all variables needed
 
         self.device = get_device()
+        self.train_size = train_size
+
+        if train_size<1:
+            train_dataset = copy.deepcopy(train_dataset)
+            labels = train_dataset.labels.ravel()
+            idx, _ = train_test_split(np.arange(len(labels)), train_size=train_size, stratify=labels, random_state=REDUCED_TRAINING_DATA_ANALYSIS_SEED)
+            train_dataset.imgs = train_dataset.imgs[idx]
+            train_dataset.labels = train_dataset.labels[idx]
+
+
 
         self.train_dataset = train_dataset
         self.train_prep = DataPreperation(train_dataset)
@@ -114,11 +126,11 @@ class ModelTrainer:
 
         self.model.load_state_dict(best_weights)
         os.makedirs(MODEL_OUT_DIR, exist_ok=True)
-        file_path = f"{MODEL_OUT_DIR}/{layer}_{lr}_{epochs}_{batch_size}"
+        file_path = f"{MODEL_OUT_DIR}/{layer}_{lr}_{epochs}_{batch_size}_{self.train_size}"
         
         if not early_stopping:
             os.makedirs(EARLY_STOPPING_ANALYSIS_OUT_DIR, exist_ok=True)
-            file_path = f"{EARLY_STOPPING_ANALYSIS_OUT_DIR}/{layer}_{lr}_{epochs}_{batch_size}"
+            file_path = f"{EARLY_STOPPING_ANALYSIS_OUT_DIR}/{layer}_{lr}_{epochs}_{batch_size}_{self.train_size}"
             torch.save(self.model.state_dict(), f"{file_path}.pt")
             with open(f"{file_path}.json", "w") as f:
                 json.dump(all_validation_scores, f)

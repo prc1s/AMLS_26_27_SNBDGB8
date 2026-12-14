@@ -35,7 +35,7 @@ class DataPreperation:
     
     def stratisfied_batchs(self, batch_size, seed):
         # batch data with seed
-        n_batches = len(self.y) // batch_size
+        n_batches = max(2, len(self.y) // batch_size)
         folds = StratifiedKFold(n_splits=n_batches, shuffle=True, random_state=seed)
         for _, batch_idx in folds.split(self.x, self.y):
             yield self.x[batch_idx], self.y[batch_idx]
