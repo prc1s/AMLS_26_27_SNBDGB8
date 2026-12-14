@@ -1,6 +1,6 @@
 import json, os
 import matplotlib.pyplot as plt
-from Code.A.config import DATA_DIR, EARLY_STOPPING_ANALYSIS_OUT_DIR
+from Code.A.config import DATA_DIR, EARLY_STOPPING_ANALYSIS_OUT_DIR, EARLY_STOPPING_ANALYSIS_FIGURE_LOC, ANALYSIS_FIGURES_DIR
 from Code.data_ingestion import DataIngestion
 from Code.A.model_trainer import ModelTrainer
 
@@ -14,8 +14,8 @@ def choose_failure_rate(train, val, layer="fc", lr=1e-3, epochs=50, batch_size=3
     ax.set_xlabel("epoch")
     ax.set_ylabel("validation loss")
     ax.legend()
-    os.makedirs("Code/A/figures", exist_ok=True)
-    fig.savefig("Code/A/figures/epoch_validationLoss.png")
+    os.makedirs(ANALYSIS_FIGURES_DIR, exist_ok=True)
+    fig.savefig(EARLY_STOPPING_ANALYSIS_FIGURE_LOC)
 
 if __name__ == "__main__":
     data_ingestion = DataIngestion()
