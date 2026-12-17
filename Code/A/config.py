@@ -2,6 +2,9 @@
 
 
 
+# global vars
+SEED = 42
+
 # Data Ingestion Configuration
 DATA_DIR = "Datasets"
 
@@ -20,7 +23,6 @@ SUMMARY_FILE_LOC = "Code/A/models/analysis/hyperparameter_tunning/summary.json"
 HYPERPARAMETER_TUNNING_ANALYSIS_FIGURE_LOC = f"{ANALYSIS_FIGURES_DIR}/hyperparameter_tunning_results.png"
 
 # Reduced Training data analysis
-REDUCED_TRAINING_DATA_ANALYSIS_SEED = 42
 REDUCED_TRAINING_DATA_ANALYSIS_FIGURE_LOC = f"{ANALYSIS_FIGURES_DIR}/reduced_training_data_results.png"
 
 # Final Train Config 

@@ -1,11 +1,9 @@
 import torch
 from sklearn.model_selection import StratifiedKFold
-from Code.logger import setup_logging
 import logging
 
 class DataPreperation:
     def __init__(self, dataset):
-        setup_logging("data_preperation")
         self.logger = logging.getLogger(__name__)
 
         x = dataset.imgs

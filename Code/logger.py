@@ -14,4 +14,5 @@ def setup_logging(name, level=logging.INFO):
         format="%(asctime)s | %(levelname)-7s | %(name)s | %(message)s",
         datefmt="%H:%M:%S",
         handlers=handlers,
+        force=True
     )
