@@ -7,6 +7,7 @@ from Code.A.config import DATA_DIR, MODEL_NAME, WEIGHTS, MODEL_OUT_DIR, EARLY_ST
 from Code.data_ingestion import DataIngestion
 from Code.A.data_prep import DataPreperation
 from Code.utils import get_device
+from Code.augmentation import augment
 from sklearn.model_selection import train_test_split
 import numpy as np
 import logging
@@ -15,14 +16,15 @@ import time
 
 
 class ModelTrainer:
-    def __init__(self, train_dataset, validation_dataset, train_size=1, pretrained=True):
+    def __init__(self, train_dataset, validation_dataset, train_size=1, pretrained=True, augmentation=False):
         # init all variables needed
         self.logger = logging.getLogger(__name__)
 
         torch.manual_seed(SEED)
         self.device = get_device()
         self.train_size = train_size
-
+        self.augment = augmentation
+        
         if train_size<1:
             train_dataset = copy.deepcopy(train_dataset)
             labels = train_dataset.labels.ravel()
@@ -110,6 +112,8 @@ class ModelTrainer:
             self.model.train()
             train_loss = 0
             for x, y in self.train_prep.stratisfied_batchs(batch_size, epoch):
+                if self.augment:
+                    x = augment(x)
                 x, y = x.to(self.device), y.to(self.device)
                 optimizer.zero_grad()
                 loss = loss_function(self.model(x), y)
@@ -143,9 +147,10 @@ class ModelTrainer:
             f"epochs={self.epochs_run}/{epochs}, best_epoch={self.best_epoch}, "
             f"best_val_loss={min(all_validation_scores):.4f}"
         )
+        aug_suffex = "_aug" if self.augment else ""
         self.model.load_state_dict(best_weights)
         os.makedirs(MODEL_OUT_DIR, exist_ok=True)
-        file_path = f"{MODEL_OUT_DIR}/{layer}_{lr}_{epochs}_{batch_size}_{self.train_size}"
+        file_path = f"{MODEL_OUT_DIR}/{layer}_{lr}_{epochs}_{batch_size}_{self.train_size}{aug_suffex}"
         
         if not early_stopping:
             os.makedirs(EARLY_STOPPING_ANALYSIS_OUT_DIR, exist_ok=True)

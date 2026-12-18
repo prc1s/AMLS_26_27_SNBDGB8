@@ -9,7 +9,7 @@ from Code.logger import setup_logging
 import logging
 import os, json
 
-def main(run_early_stopping_analysis=False, run_hyperparameter_tunning_analysis=False, run_reduced_training_data_analysis=True, run_trained_from_random_initialisation_analysis=True):
+def main(run_early_stopping_analysis=False, run_hyperparameter_tunning_analysis=False, run_reduced_training_data_analysis=False, run_trained_from_random_initialisation_analysis=False, run_augmentation_analysis=False):
     setup_logging("Model_A")
     logger = logging.getLogger(__name__)
 
@@ -72,7 +72,15 @@ def main(run_early_stopping_analysis=False, run_hyperparameter_tunning_analysis=
         logger.info("---------Reduced Training Data Analysis Completed---------")
 
 
-
+    if run_augmentation_analysis:
+        logger.info("---------Initiated Augmentation Analysis---------")
+        trainer = ModelTrainer(train, val, augmentation=True)
+        trainer.train_layer(LAYER, BATCH_SIZE, LEARNING_RATE, EPOCHS, EARLY_STOPPING)
+        augmentation_analysis_results = trainer.evaluate(xTest, yTest)
+        os.makedirs(f"{MODEL_OUT_DIR}/analysis/augmentation_analysis", exist_ok=True)
+        with open(f"{MODEL_OUT_DIR}/analysis/augmentation_analysis/results.json", "w") as f:
+                json.dump(augmentation_analysis_results, f, indent=2)
+        logger.info("---------Augmentation Analysis Completed---------")
 
     # Final Model Training and Evaluation Against Test Set -> report at models/analysis/final_model_results/results.json
     logger.info("---------Initiated Final Model Training---------")
@@ -97,7 +105,7 @@ def main(run_early_stopping_analysis=False, run_hyperparameter_tunning_analysis=
             logger.info("---------Random Initialisation Analysis Completed---------")
 
 
-    return final_model_test_results
+    return None
 
 if __name__=="__main__":
     main()
