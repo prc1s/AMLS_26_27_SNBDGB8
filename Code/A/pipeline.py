@@ -105,7 +105,7 @@ def main(run_early_stopping_analysis=False, run_hyperparameter_tunning_analysis=
             logger.info("---------Random Initialisation Analysis Completed---------")
 
 
-    return None
+    return final_model_test_results
 
 if __name__=="__main__":
     main()

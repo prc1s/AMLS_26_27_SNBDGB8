@@ -1,4 +1,3 @@
-from Code.logger import setup_logging
 import logging, json, os
 import Code.B.config as config
 from Code.B.trainer import ModelTrainer
@@ -7,8 +6,7 @@ from Code.B.data_prep import DataPreperation
 from Code.B.hyperparameter_tunning_analysis import plot_hyperparameter_tunning_results
 from Code.B.reduced_training_data_results import plot_reduced_training_data_results
 
-def main(run_hyperparameter_tunning_analysis=False, run_reduced_training_data_analysis=False, run_augmentation_analysis=False, run_model_variants_comparison_analysis=True):
-    setup_logging("Model_B")
+def main(run_hyperparameter_tunning_analysis=False, run_reduced_training_data_analysis=False, run_augmentation_analysis=False, run_model_variants_comparison_analysis=False):
     logger = logging.getLogger(__name__)
 
     # Data Ingestion
@@ -101,7 +99,7 @@ def main(run_hyperparameter_tunning_analysis=False, run_reduced_training_data_an
 
 
 
-    return self.evaluate(self.val_x, self.val_y)
+    return final_model_test_results
 
 if __name__=="__main__":
     main()
