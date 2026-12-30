@@ -1,5 +1,7 @@
 # AMLS 26/27 Assignment
 
+Classifies BreastMNIST ultrasound images as malignant (0) or normal/benign (1). Model A is a fine-tuned torchvision ResNet50 (`IMAGENET1K_V2` weights, downloaded automatically). Model B is a small CNN trained from scratch.
+
 ## How to run
 
 Needs Python 3.14.
@@ -8,6 +10,8 @@ Needs Python 3.14.
 uv sync
 uv run python main.py
 ```
+
+Packages: numpy, scikit-learn, matplotlib, medmnist, torch, torchvision.
 
 Put `breastmnist.npz` in `Datasets/`. If it is missing, it gets downloaded.
 
