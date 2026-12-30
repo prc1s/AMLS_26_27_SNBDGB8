@@ -3,6 +3,7 @@ import matplotlib.pyplot as plt
 from Code.A.config import REDUCED_TRAINING_DATA_ANALYSIS_FIGURE_LOC, ANALYSIS_FIGURES_DIR
 
 def plot_reduced_training_data_results(results_location):
+    # Plots reduced training data results
     with open(results_location,"r") as f:
             results = json.load(f)
     plt.figure()

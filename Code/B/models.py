@@ -1,6 +1,7 @@
 import torch
 
 class Model_v1(torch.nn.Module):
+    # Model Variant 1 Architecture
     def __init__(self, chanels_in=1, output= 2, dropout=0.2):
         super().__init__()
         self.layers = torch.nn.Sequential(
@@ -27,6 +28,7 @@ class Model_v1(torch.nn.Module):
         return self.layers(x)
 
 class Model_v2(torch.nn.Module):
+    # Model Variant 2 Architecture
     def __init__(self, chanels_in=1, output= 2, dropout=0.2):
         super().__init__()
         self.layers = torch.nn.Sequential(

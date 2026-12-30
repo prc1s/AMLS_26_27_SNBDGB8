@@ -3,6 +3,7 @@ import os
 from medmnist import BreastMNIST
 
 class DataIngestion:
+    # Adds data to Datasets folder if its not there to cache later and returns train, validation and test sets
     def __init__(self):
         self.logger = logging.getLogger(__name__)
 

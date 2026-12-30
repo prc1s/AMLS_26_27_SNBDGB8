@@ -16,6 +16,7 @@ import time
 
 
 class ModelTrainer:
+    # Trains Model on chosen settings
     def __init__(self, train_dataset, validation_dataset, train_size=1, pretrained=True, augmentation=False):
         # init all variables needed
         self.logger = logging.getLogger(__name__)

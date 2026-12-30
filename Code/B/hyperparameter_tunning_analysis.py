@@ -6,6 +6,7 @@ import logging
 logger = logging.getLogger(__name__)
 
 def plot_hyperparameter_tunning_results():
+    # Plots hyperparameter tunning results
     learning_rate_results()
     dropout_results()
     return None

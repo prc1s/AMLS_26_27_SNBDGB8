@@ -10,6 +10,8 @@ import logging
 import os, json
 
 def main(run_early_stopping_analysis=False, run_hyperparameter_tunning_analysis=False, run_reduced_training_data_analysis=False, run_trained_from_random_initialisation_analysis=False, run_augmentation_analysis=False):
+    # Runs whole A Code and analysis
+    
     setup_logging("Model_A")
     logger = logging.getLogger(__name__)
 

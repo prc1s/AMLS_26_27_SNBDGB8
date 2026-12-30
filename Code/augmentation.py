@@ -3,7 +3,7 @@ from torchvision.transforms import v2
 
 
 def augment(batch):
-    """Randomly flip and rotate half training images."""
+    #Randomly flip and rotate half training images.
     flip = v2.RandomHorizontalFlip(p=0.5)
     rotate = v2.RandomApply([v2.RandomRotation(degrees=10)], p=0.5)
     new_images = []

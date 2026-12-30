@@ -7,6 +7,7 @@ import logging
 
 
 def choose_failure_rate(train, val, layer="fc", lr=1e-3, epochs=50, batch_size=32):
+    # Failure rate analysis and plotting
     logger = logging.getLogger(__name__)
     # choose after how many epochs does a model produce worse scores on validation set does it stop
     ModelTrainer(train, val).train_layer(layer=layer, batch_size=batch_size, lr=lr , epochs=epochs, early_stopping=None)

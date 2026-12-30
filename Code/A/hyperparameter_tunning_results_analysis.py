@@ -4,6 +4,7 @@ from Code.A.config import SUMMARY_FILE_LOC, ANALYSIS_FIGURES_DIR, HYPERPARAMETER
 
 
 def plot_hyperparameter_tunning_results(results_location):
+    # Plot hyperparameter tunning results
     with open(results_location,"r") as f:
         results = json.load(f)
 

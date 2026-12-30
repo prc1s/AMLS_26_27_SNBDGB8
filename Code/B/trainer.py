@@ -18,6 +18,7 @@ models = {
 }
 
 class ModelTrainer:
+    # Trains given model architecture with chosen settings
     def __init__(self, model_version, dropout, train_dataset, validation_dataset, train_size=1, augmentation=False):
             # init all variables needed
             self.logger = logging.getLogger(__name__)

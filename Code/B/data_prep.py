@@ -3,6 +3,7 @@ from sklearn.model_selection import StratifiedKFold
 import logging
 
 class DataPreperation:
+    # Prepares by transforming then batching it
     def __init__(self, dataset):
         self.logger = logging.getLogger(__name__)
 

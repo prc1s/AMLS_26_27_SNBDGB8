@@ -2,6 +2,8 @@ import matplotlib.pyplot as plt
 import os,json
 from Code.B.config import FIGURES_DIR
 def plot_reduced_training_data_results(results_location):
+    # Plot reduced training data results
+    
     with open(results_location,"r") as f:
             results = json.load(f)
     plt.figure()
